@@ -52,13 +52,51 @@ set `DEVICE_TOKEN` if you leave it running.
 ```
 server.py            FastAPI: routes, static mount, access log
 config.py            every tunable, in one place
-services/languages.py  Whisper code <-> BCP-47 <-> TTS voice, plus script check
+services/
+  languages.py       Whisper code <-> BCP-47 <-> TTS voice, plus script check
+  stt.py             Whisper + the gates that reject silence and noise
+  translate.py       streaming translation, sentence chunking, validation
+  tts.py             edge-tts with gTTS fallback, retries, disk cache
+  pipeline.py        one turn, as a stream of events
+  cache.py           content-addressed mp3 store
+tools/turn.py        run a single turn from the terminal
 web/index.html       Phase 0 device check (replaced by the real shell in Phase 3)
-tests/check_voices.py  run before release; voices vanish without notice
+docs/measurements.md measured latency, model choice, device baseline
+tests/               43 tests, every provider mocked
+```
+
+## Run one turn without a phone
+
+The `--say` form synthesises the source audio itself:
+
+```powershell
+.\.venv\Scripts\python.exe -m tools.turn --say "How far is the station?" --from en --to ja
+.\.venv\Scripts\python.exe -m tools.turn recording.webm --to es
+```
+
+It prints the transcript, the translation, each audio clip with its timing,
+and the totals:
+
+```
+  heard [en] Excuse me, how far is the train station from here?
+         748ms
+  audio 1: 3818ms (edge) d03b6d4da47b97b86d06.mp3  <- Disculpe, ¿qué tan lejos...
+  total 3818ms (wall 3818ms)
+  first text 1882ms · first audio 3818ms
 ```
 
 ## Checks
 
 ```powershell
+.\.venv\Scripts\python.exe -m pytest tests -q
 .\.venv\Scripts\python.exe -m tests.check_voices
 ```
+
+## Known environment issue
+
+`speech.platform.bing.com` (edge-tts) fails DNS resolution intermittently on
+this network, and Groq response times spike to 10s+ occasionally. Both are
+retried, both fall back, and generated audio is cached — but the 1.45s
+first-audio target from the plan is not achievable here. See
+`docs/measurements.md`.
+

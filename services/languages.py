@@ -32,6 +32,7 @@ __all__ = [
     "as_payload",
     "matches_script",
     "script_fraction",
+    "from_detected",
 ]
 
 
@@ -238,6 +239,25 @@ def resolve(code: str | None, *, default: str = "en") -> Language:
         return get(code)
     except LookupError:
         return get(default)
+
+
+def from_detected(value: str | None) -> Language | None:
+    """Interpret a detector's answer, which may be a code or a full name.
+
+    Whisper's verbose JSON has reported both ``"ja"`` and ``"japanese"``
+    depending on version, so neither can be assumed.
+    """
+    if not value:
+        return None
+    try:
+        return get(value)
+    except LookupError:
+        pass
+    wanted = value.strip().lower()
+    for language in LANGUAGES:
+        if wanted in (language.name.lower(), language.native.lower()):
+            return language
+    return None
 
 
 def validate_pair(source: str | None, target: str) -> Language:

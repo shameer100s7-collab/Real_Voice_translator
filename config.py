@@ -64,6 +64,10 @@ class Settings:
     chat_fallback_model: str
     translate_temperature: float
     translate_max_tokens: int
+    # gpt-oss reasoning costs latency before the first token: 'low' measured
+    # 427ms stable vs 723ms jittery at the default, with no quality loss on
+    # the test pairs. Empty string disables the parameter entirely.
+    translate_reasoning_effort: str
 
     # --- speech ----------------------------------------------------------
     tts_primary: str
@@ -101,9 +105,10 @@ def get_settings() -> Settings:
         device_token=_env("DEVICE_TOKEN"),
         stt_model=_env("STT_MODEL", "whisper-large-v3-turbo"),
         chat_model=_env("CHAT_MODEL", "openai/gpt-oss-120b"),
-        chat_fallback_model=_env("CHAT_FALLBACK_MODEL", "llama-3.3-70b-versatile"),
+        chat_fallback_model=_env("CHAT_FALLBACK_MODEL", "openai/gpt-oss-20b"),
         translate_temperature=_env_float("TRANSLATE_TEMPERATURE", 0.2),
         translate_max_tokens=_env_int("TRANSLATE_MAX_TOKENS", 512),
+        translate_reasoning_effort=_env("TRANSLATE_REASONING_EFFORT", "low"),
         tts_primary=_env("TTS_PRIMARY", "edge"),
         tts_fallback=_env("TTS_FALLBACK", "gtts"),
         cache_dir=Path(_env("CACHE_DIR", str(BASE_DIR / "cache"))),
