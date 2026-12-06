@@ -24,6 +24,13 @@ from fastapi.staticfiles import StaticFiles
 import config
 from services import languages as lang
 
+import json
+from fastapi import File, Form, UploadFile
+from fastapi.responses import StreamingResponse
+
+from services import pipeline
+from services import languages as lang
+
 VERSION = "0.1.0"
 WEB_DIR = Path(__file__).resolve().parent / "web"
 
@@ -55,6 +62,31 @@ async def access_log(request: Request, call_next):
             flush=True,
         )
     return response
+
+@app.post("/api/translate")
+async def translate_audio(
+    audio: UploadFile = File(...),
+    target: str = Form(...),
+    source: str | None = Form(None),
+):
+    audio_bytes = await audio.read()
+
+    target_language = lang.resolve(target)
+    source_language = lang.resolve(source) if source else None
+
+    async def events():
+        async for event in pipeline.run_turn(
+            audio=audio_bytes,
+            filename=audio.filename or "recording.webm",
+            source=source_language,
+            target=target_language,
+        ):
+            yield json.dumps(event, ensure_ascii=False) + "\n"
+
+    return StreamingResponse(
+        events(),
+        media_type="application/x-ndjson",
+    )
 
 
 @app.get("/api/health")
