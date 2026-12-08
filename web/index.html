@@ -1,339 +1,276 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#E9E9E4" />
-<title>Feather — device check</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feather Translation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --surface: #E9E9E4;
-    --ink: #171A17;
-    --ink-soft: #5E6560;
-    --rule: #CACDC4;
-    --live: #9E2318;
-    --secondary: #3E5566;
-    --pad: clamp(18px, 5vw, 32px);
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    min-height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    background: var(--surface);
-    color: var(--ink);
-    font: 400 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    -webkit-text-size-adjust: 100%;
-    overscroll-behavior-y: contain;
-    padding: env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 12px);
-    user-select: none;
-  }
-  header { padding: var(--pad) var(--pad) 8px; }
-  h1 {
-    margin: 0;
-    font-size: clamp(28px, 8vw, 40px);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    font-weight: 650;
-  }
-  .sub { margin: 6px 0 0; color: var(--ink-soft); font-size: 14px; }
-  main { padding: 12px var(--pad); flex: 1; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  td { padding: 7px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
-  td:first-child { color: var(--ink-soft); width: 46%; }
-  td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
-  .yes { color: var(--ink); }
-  .no { color: var(--live); font-weight: 600; }
-  .hint {
-    margin: 14px 0 0; padding: 10px 12px;
-    border-left: 2px solid var(--rule);
-    color: var(--ink-soft); font-size: 13px;
-  }
-  .hint b { color: var(--ink); font-weight: 600; }
-  #result { margin: 14px 0 0; font-size: 13px; color: var(--ink-soft); min-height: 1.4em; }
-  .dock {
-    position: sticky; bottom: 0;
-    padding: 14px var(--pad) calc(env(safe-area-inset-bottom) + 18px);
-    background: linear-gradient(to top, var(--surface) 72%, rgba(233,233,228,0));
-    display: flex; flex-direction: column; align-items: center; gap: 10px;
-  }
-  #hold {
-    width: 100%; max-width: 360px; height: 68px;
-    border: 1px solid var(--ink); border-radius: 2px;
-    background: var(--surface); color: var(--ink);
-    font: 600 17px/1 inherit; letter-spacing: 0.01em;
-    touch-action: none; -webkit-touch-callout: none;
-    -webkit-user-select: none; user-select: none;
-    transition: background-color 120ms linear, color 120ms linear;
-  }
-  #hold.live { background: var(--live); border-color: var(--live); color: #fff; }
-  #hold:focus-visible { outline: 2px solid var(--live); outline-offset: 3px; }
-  #meter {
-    width: 100%; max-width: 360px; height: 2px;
-    background: var(--rule); border-radius: 1px; overflow: hidden;
-  }
-  #meter > i {
-    display: block; height: 100%; width: 100%; background: var(--live);
-    transform: scaleX(0); transform-origin: left center;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    #hold { transition: none; }
-  }
+:root{--accent:#2B7A74;--strip-light:#116582;--strip-dark:#012F47;--ink:#1F2A2E;--muted:#5E7176;--soft:#E3F1EF}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}
+body{background:var(--strip-light);color:var(--ink);overflow-x:hidden}
+button,select{font:inherit}
+button{cursor:pointer}
+.strips{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--strip-light);pointer-events:none}
+.strips i{position:absolute;top:-10%;height:120%;left:var(--l);width:var(--w);background:var(--strip-dark);transform:skewX(-20deg);animation:strip 2.4s cubic-bezier(.55,0,.45,1) infinite;animation-delay:calc(var(--i) * -.07s)}
+@keyframes strip{0%,100%{width:var(--w)}50%{width:0}}
+@media(prefers-reduced-motion:reduce){.strips i{animation:none}}
+.shell{position:relative;z-index:1;width:100%;max-width:1120px;margin:auto;padding:24px 32px 40px;display:flex;flex-direction:column;gap:28px}
+.topbar,.language-bar,.record-bar,.card-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font:500 26px/1 Fraunces,Georgia,serif}
+.brand span{color:#BFE6EE}
+.brand svg{width:34px;height:34px}
+nav{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500}
+nav a{padding:12px 16px;border-radius:999px;color:#fff;text-decoration:none}
+nav a.active{background:#fff;color:var(--ink)}
+.settings{width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#3F5358}
+.hero{text-align:center;color:#fff}
+.hero h1{margin:0;font:400 44px/1.1 Fraunces,Georgia,serif;letter-spacing:-.02em}
+.hero p{margin:6px 0 0;color:#E3F1F5}
+.language-bar{justify-content:center;flex-wrap:wrap}
+.language-bar label{display:flex;align-items:center;gap:8px;color:#fff;font-size:14px}
+.language-bar select{min-width:190px;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:#fff;color:var(--ink)}
+.swap{width:48px;height:48px;border:1px solid #C9DCD9;border-radius:50%;background:#fff;color:var(--accent);font-size:22px}
+.status{text-align:center;min-height:22px;color:#E3F1F5;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.card{min-height:300px;padding:32px;border-radius:28px;background:#fff;box-shadow:0 8px 30px rgba(31,42,46,.06)}
+.card.output{background:var(--soft)}
+.card-head{color:#4A5C61;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.output .card-head{color:#2C5A56}
+.card p{margin:22px 0 0;font:400 27px/1.4 Fraunces,Georgia,serif;word-break:break-word}
+.output p{color:#1B4A46}
+.placeholder{color:#82999D!important;font-size:20px!important}
+.record-bar{align-self:center;width:100%;max-width:640px;padding:14px 20px 14px 28px;border-radius:999px;background:#fff;box-shadow:0 10px 36px rgba(31,42,46,.1)}
+.wave{display:flex;align-items:center;gap:5px;height:40px}
+.wave i{width:4px;border-radius:2px;background:#BFDAD6}
+.wave i:nth-child(3n){background:var(--accent)}
+.record-button{width:72px;height:72px;border:0;border-radius:50%;background:var(--accent);color:#fff;box-shadow:0 0 0 8px #D5E9E6;font-size:24px}
+.record-button.live{background:#9E2318}
+.record-button:disabled{opacity:.55;cursor:not-allowed}
+.timer{min-width:58px;text-align:right;color:#4A5C61;font-variant-numeric:tabular-nums}
+.audio-wrap{display:flex;justify-content:center}
+#translatedAudio{width:100%;max-width:640px;display:none}
+.hint{margin:0;text-align:center;color:#E3F1F5;font-size:13px}
+@media(max-width:650px){.shell{padding:18px 16px 30px}.hero h1{font-size:36px}.topbar{align-items:flex-start}.topbar nav a:not(.active),.settings{display:none}.language-bar label{width:100%;justify-content:center}.language-bar select{flex:1;min-width:0}.record-bar{padding-left:16px}.card{padding:24px}}
 </style>
 </head>
 <body>
-<header>
-  <h1>Device check</h1>
-  <p class="sub">Phase 0 — proves the phone can reach the server and read the microphone. No AI involved.</p>
-</header>
+<div class="strips" aria-hidden="true"><i style="--l:-6%;--w:9vw;--i:0"></i><i style="--l:1%;--w:2.2vw;--i:1"></i><i style="--l:7%;--w:3vw;--i:2"></i><i style="--l:12%;--w:1.2vw;--i:3"></i><i style="--l:17%;--w:10vw;--i:4"></i><i style="--l:26%;--w:2.4vw;--i:5"></i><i style="--l:36%;--w:7vw;--i:7"></i><i style="--l:50%;--w:9vw;--i:9"></i><i style="--l:66%;--w:3.2vw;--i:11"></i><i style="--l:78%;--w:8vw;--i:13"></i><i style="--l:93%;--w:3vw;--i:15"></i></div>
+<main class="shell">
+  <header class="topbar">
+    <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><path d="M16 8L2 22"></path><path d="M17.5 15H9"></path></svg>Feather<span> Translation</span></div>
+    <nav><a class="active" href="#translate">Translate</a><a href="#history">History</a><a href="#phrases">Phrasebook</a><button class="settings" aria-label="Settings">⚙</button></nav>
+  </header>
 
-<main>
-  <table>
-    <tbody id="checks">
-      <tr><td>Server</td><td id="c-server">…</td></tr>
-      <tr><td>Round trip</td><td id="c-rtt">…</td></tr>
-      <tr><td>Secure context</td><td id="c-secure">…</td></tr>
-      <tr><td>Microphone API</td><td id="c-gum">…</td></tr>
-      <tr><td>Recorder format</td><td id="c-mime">…</td></tr>
-      <tr><td>Live captions</td><td id="c-speech">…</td></tr>
-      <tr><td>Audio context</td><td id="c-audio">…</td></tr>
-      <tr><td>Capability</td><td id="c-cap">…</td></tr>
-      <tr><td>Speech model</td><td id="c-models">…</td></tr>
-      <tr><td>Languages</td><td id="c-langs">…</td></tr>
-      <tr><td>Cache writable</td><td id="c-cache">…</td></tr>
-    </tbody>
-  </table>
+  <section class="hero"><h1>Speak. We’ll carry it across.</h1><p>Live voice translation for all supported languages.</p></section>
 
-  <p class="hint" id="advice" hidden></p>
-  <p id="result">Hold the button to record three seconds, then release.</p>
+  <section class="language-bar" aria-label="Translation languages">
+    <label>From <select id="source" aria-label="Source language"><option>Loading languages…</option></select></label>
+    <button class="swap" id="swap" type="button" aria-label="Swap languages">⇄</button>
+    <label>To <select id="target" aria-label="Target language"><option>Loading languages…</option></select></label>
+  </section>
+
+  <p class="status" id="status" aria-live="polite">Connecting to the translation service…</p>
+
+  <section class="cards" id="translate">
+    <article class="card">
+      <div class="card-head"><span>You said</span><span id="sourceName">—</span></div>
+      <p class="placeholder" id="transcript">Hold the microphone button and speak.</p>
+    </article>
+    <article class="card output">
+      <div class="card-head"><span>Translated</span><span id="targetName">—</span></div>
+      <p class="placeholder" id="translation">Your translation will appear here.</p>
+    </article>
+  </section>
+
+  <div class="audio-wrap"><audio id="translatedAudio" controls></audio></div>
+
+  <section class="record-bar">
+    <div class="wave" aria-hidden="true"><i style="height:10px"></i><i style="height:20px"></i><i style="height:32px"></i><i style="height:18px"></i><i style="height:38px"></i><i style="height:24px"></i><i style="height:12px"></i><i style="height:28px"></i><i style="height:10px"></i></div>
+    <button class="record-button" id="record" type="button" aria-label="Hold to record">●</button>
+    <div class="timer" id="timer">00:00</div>
+  </section>
+  <p class="hint">Hold the button while speaking, then release to translate.</p>
 </main>
 
-<div class="dock">
-  <div id="meter" aria-hidden="true"><i></i></div>
-  <button id="hold" type="button">Hold to test the microphone</button>
-</div>
+<script>
+const source = document.getElementById("source");
+const target = document.getElementById("target");
+const sourceName = document.getElementById("sourceName");
+const targetName = document.getElementById("targetName");
+const status = document.getElementById("status");
+const transcript = document.getElementById("transcript");
+const translation = document.getElementById("translation");
+const audio = document.getElementById("translatedAudio");
+const record = document.getElementById("record");
+const timer = document.getElementById("timer");
 
-<script type="module">
-  const RESULT_LIMIT = 12;
-  const checks = {
-    server: document.getElementById("c-server"),
-    rtt: document.getElementById("c-rtt"),
-    secure: document.getElementById("c-secure"),
-    gum: document.getElementById("c-gum"),
-    mime: document.getElementById("c-mime"),
-    speech: document.getElementById("c-speech"),
-    audio: document.getElementById("c-audio"),
-    cap: document.getElementById("c-cap"),
-    models: document.getElementById("c-models"),
-    langs: document.getElementById("c-langs"),
-    cache: document.getElementById("c-cache"),
-  };
-  const advice = document.getElementById("advice");
-  const result = document.getElementById("result");
-  const meterBar = document.querySelector("#meter > i");
+let recorder = null;
+let stream = null;
+let chunks = [];
+let startedAt = 0;
+let timerHandle = null;
+let audioQueue = [];
+let playingAudio = false;
 
-  const say = (el, text, ok) => {
-    el.textContent = text;
-    el.className = ok === undefined ? "" : ok ? "yes" : "no";
-  };
+function selectedName(select) {
+  return select.selectedOptions[0]?.dataset.name || select.selectedOptions[0]?.textContent || "—";
+}
 
-  function advise(text) {
-    advice.textContent = text;
-    advice.hidden = false;
+function updateLanguageLabels() {
+  sourceName.textContent = selectedName(source);
+  targetName.textContent = selectedName(target);
+}
+
+async function loadLanguages() {
+  const response = await fetch("/api/languages", { cache: "no-store" });
+  if (!response.ok) throw new Error(`Languages HTTP ${response.status}`);
+  const payload = await response.json();
+  source.replaceChildren();
+  target.replaceChildren();
+  for (const language of payload.languages) {
+    const label = `${language.native} · ${language.name}`;
+    const sourceOption = new Option(label, language.code);
+    const targetOption = new Option(label, language.code);
+    sourceOption.dataset.name = language.name;
+    targetOption.dataset.name = language.name;
+    source.add(sourceOption);
+    target.add(targetOption);
   }
+  source.value = "ta";
+  target.value = "en";
+  updateLanguageLabels();
+}
 
-  async function checkServer() {
-    const started = performance.now();
-    try {
-      const response = await fetch("/api/health", { cache: "no-store" });
-      const ms = Math.round(performance.now() - started);
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const health = await response.json();
-      say(checks.server, "reachable", true);
-      say(checks.rtt, `${ms} ms`, ms < 900);
-      say(checks.models, `${health.models.stt} → ${health.models.chat}`);
-      say(checks.langs, String(health.languages), true);
-      say(checks.cache, health.cache_writable ? "yes" : "no", health.cache_writable);
-    } catch (error) {
-      say(checks.server, "unreachable", false);
-      say(checks.rtt, "—");
-      advise("The server is not answering. Start it with: python server.py — then on the phone run: adb reverse tcp:8000 tcp:8000");
-    }
-  }
+async function checkHealth() {
+  const response = await fetch("/api/health", { cache: "no-store" });
+  if (!response.ok) throw new Error(`Health HTTP ${response.status}`);
+  const health = await response.json();
+  status.textContent = `Ready · ${health.languages} languages · ${health.models.stt} → ${health.models.chat}`;
+}
 
-  function checkEnvironment() {
-    const secure = window.isSecureContext;
-    say(checks.secure, secure ? "yes" : "no", secure);
-    if (!secure) {
-      advise("This page is not a secure context, so the microphone is blocked. Use http://localhost:8000 over adb reverse, or an https tunnel.");
-    }
+function setTimer() {
+  const seconds = Math.floor((performance.now() - startedAt) / 1000);
+  timer.textContent = `00:${String(seconds).padStart(2, "0")}`;
+}
 
-    const gum = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
-    say(checks.gum, gum ? "available" : "missing", gum);
-
-    const candidates = [
-      "audio/webm;codecs=opus",
-      "audio/webm",
-      "audio/ogg;codecs=opus",
-      "audio/mp4",
-    ];
-    const chosen =
-      typeof MediaRecorder === "undefined"
-        ? null
-        : candidates.find((type) => {
-            try { return MediaRecorder.isTypeSupported(type); } catch { return false; }
-          });
-    say(checks.mime, chosen ?? "unavailable", !!chosen);
-
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    say(checks.speech, SpeechRecognition ? "available" : "absent", !!SpeechRecognition);
-
-    say(
-      checks.audio,
-      typeof AudioContext !== "undefined" ? "available" : "missing",
-      typeof AudioContext !== "undefined",
-    );
-
-    const { clientWidth, clientHeight, devicePixelRatio } = {
-      clientWidth: window.innerWidth,
-      clientHeight: window.innerHeight,
-      devicePixelRatio: window.devicePixelRatio,
-    };
-    say(checks.cap, `${clientWidth}×${clientHeight} @${devicePixelRatio}x`, true);
-  }
-
-  // ---- hold-to-record ----------------------------------------------------
-  const hold = document.getElementById("hold");
-
-  let stream = null;
-  let recorder = null;
-  let chunks = [];
-  let startedAt = 0;
-  let context = null;
-  let analyser = null;
-  let frame = 0;
-  let releasing = false;
-
-  function drawMeter() {
-    if (!analyser) return;
-    const data = new Uint8Array(analyser.fftSize);
-    analyser.getByteTimeDomainData(data);
-    let peak = 0;
-    for (const value of data) {
-      peak = Math.max(peak, Math.abs(value - 128) / 128);
-    }
-    meterBar.style.transform = `scaleX(${Math.min(1, peak * 2.2)})`;
-    frame = requestAnimationFrame(drawMeter);
-  }
-
-  function stopMeter() {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    meterBar.style.transform = "scaleX(0)";
-  }
-
-  async function start() {
-    if (recorder) return;
-    result.textContent = "Requesting the microphone…";
-    try {
-      stream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-      });
-    } catch (error) {
-      const denied = error?.name === "NotAllowedError";
-      result.textContent = denied
-        ? "Microphone access is off. Allow it in Chrome's site settings (tap the lock icon), then hold again."
-        : `Could not open the microphone: ${error?.name ?? "unknown error"}.`;
-      return;
-    }
-
-    // Unlock audio inside the gesture: cheap insurance for Phase 5.
-    if (!context && typeof AudioContext !== "undefined") {
-      context = new AudioContext();
-      await context.resume().catch(() => {});
-      analyser = context.createAnalyser();
-      analyser.fftSize = 512;
-      context.createMediaStreamSource(stream).connect(analyser);
-      drawMeter();
-    }
-
+async function startRecording() {
+  if (recorder) return;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const mime = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"].find((type) => MediaRecorder.isTypeSupported(type));
+    recorder = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
     chunks = [];
-    const mimeType = checks.mime.textContent;
-    recorder = new MediaRecorder(stream, mimeType.startsWith("audio/") ? { mimeType } : undefined);
-    recorder.ondataavailable = (event) => {
-      if (event.data && event.data.size) chunks.push(event.data);
-    };
-    recorder.onstop = finish;
+    recorder.ondataavailable = (event) => { if (event.data.size) chunks.push(event.data); };
+    recorder.onstop = finishRecording;
     recorder.start(250);
     startedAt = performance.now();
-    hold.classList.add("live");
-    hold.textContent = "Listening — release to stop";
-    result.textContent = "Recording…";
+    timerHandle = setInterval(setTimer, 250);
+    record.classList.add("live");
+    status.textContent = "Listening… release to translate";
+  } catch (error) {
+    status.textContent = `Microphone error: ${error.message}`;
   }
+}
 
-  function release() {
-    if (!recorder || releasing) return;
-    releasing = true;
-    hold.classList.remove("live");
-    hold.textContent = "Hold to test the microphone";
-    recorder.stop();
-    stopMeter();
+function stopRecording() {
+  if (!recorder) return;
+  recorder.stop();
+  clearInterval(timerHandle);
+  timerHandle = null;
+  record.classList.remove("live");
+  status.textContent = "Preparing translation…";
+}
+
+async function finishRecording() {
+  const blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
+  stream?.getTracks().forEach((track) => track.stop());
+  stream = null;
+  recorder = null;
+  chunks = [];
+  audioQueue = [];
+  playingAudio = false;
+  audio.pause();
+  audio.removeAttribute("src");
+  audio.style.display = "none";
+  transcript.textContent = "Transcribing…";
+  transcript.classList.remove("placeholder");
+  translation.textContent = "Translating…";
+  translation.classList.remove("placeholder");
+
+  const form = new FormData();
+  form.append("audio", blob, "recording.webm");
+  form.append("source", source.value);
+  form.append("target", target.value);
+
+  try {
+    const response = await fetch("/api/translate", { method: "POST", body: form });
+    if (!response.ok) throw new Error(`Translation HTTP ${response.status}`);
+    await readEvents(response.body);
+  } catch (error) {
+    status.textContent = `Translation failed: ${error.message}`;
   }
+}
 
-  function finish() {
-    const elapsedMs = Math.max(0, performance.now() - startedAt);
-    const blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
-    const url = URL.createObjectURL(blob);
-
-    const audio = document.querySelector("audio#probe") || document.createElement("audio");
-    audio.id = "probe";
-    audio.controls = true;
-    audio.src = url;
-    audio.style.cssText = "width:100%;max-width:360px;margin-top:12px";
-    result.replaceChildren(
-      document.createTextNode(
-        `${(elapsedMs / 1000).toFixed(1)}s · ${(blob.size / 1024).toFixed(0)}KB · ${blob.type} `,
-      ),
-      document.createElement("br"),
-      audio,
-    );
-
-    stream?.getTracks().forEach((track) => track.stop());
-    stream = null;
-    recorder = null;
-    releasing = false;
-  }
-
-  hold.addEventListener("pointerdown", (event) => {
-    event.preventDefault();
-    hold.setPointerCapture?.(event.pointerId);
-    start();
-  });
-  const end = (event) => {
-    event.preventDefault();
-    release();
-  };
-  hold.addEventListener("pointerup", end);
-  hold.addEventListener("pointercancel", end);
-  hold.addEventListener("lostpointercapture", release);
-  hold.addEventListener("contextmenu", (event) => event.preventDefault());
-  // Keyboard parity so the test also runs on a laptop.
-  hold.addEventListener("keydown", (event) => {
-    if ((event.key === " " || event.key === "Enter") && !event.repeat) {
-      event.preventDefault();
-      start();
+async function readEvents(body) {
+  const reader = body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let translated = "";
+  while (true) {
+    const { value, done } = await reader.read();
+    buffer += decoder.decode(value || new Uint8Array(), { stream: !done });
+    const lines = buffer.split("\n");
+    buffer = lines.pop() || "";
+    for (const line of lines) {
+      if (!line.trim()) continue;
+      const event = JSON.parse(line);
+      if (event.t === "stt") transcript.textContent = event.text;
+      if (event.t === "delta") {
+        translated += event.text;
+        translation.textContent = translated;
+      }
+      if (event.t === "replace") {
+        translated = event.text;
+        translation.textContent = translated;
+      }
+      if (event.t === "audio") {
+        audioQueue.push(event.url);
+        playNextAudio();
+      }
+      if (event.t === "error") status.textContent = `Error: ${event.message}`;
+      if (event.t === "done") status.textContent = event.ok ? "Translation complete" : "Translation failed";
     }
-  });
-  hold.addEventListener("keyup", (event) => {
-    if (event.key === " " || event.key === "Enter") {
-      event.preventDefault();
-      release();
-    }
-  });
+    if (done) break;
+  }
+}
 
-  checkEnvironment();
-  checkServer();
+function playNextAudio() {
+  if (playingAudio || !audioQueue.length) return;
+  playingAudio = true;
+  audio.src = audioQueue.shift();
+  audio.style.display = "block";
+  audio.onended = () => { playingAudio = false; playNextAudio(); };
+  audio.play().catch(() => { status.textContent = "Translation ready. Press play to hear the audio."; });
+}
+
+document.getElementById("swap").addEventListener("click", () => {
+  const oldSource = source.value;
+  source.value = target.value;
+  target.value = oldSource;
+  updateLanguageLabels();
+});
+source.addEventListener("change", updateLanguageLabels);
+target.addEventListener("change", updateLanguageLabels);
+record.addEventListener("pointerdown", (event) => { event.preventDefault(); record.setPointerCapture?.(event.pointerId); startRecording(); });
+record.addEventListener("pointerup", (event) => { event.preventDefault(); stopRecording(); });
+record.addEventListener("pointercancel", stopRecording);
+record.addEventListener("lostpointercapture", stopRecording);
+
+Promise.all([loadLanguages(), checkHealth()]).catch((error) => { status.textContent = `Backend unavailable: ${error.message}`; });
 </script>
 </body>
 </html>

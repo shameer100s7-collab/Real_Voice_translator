@@ -30,6 +30,7 @@ from fastapi.responses import StreamingResponse
 
 from services import pipeline
 from services import languages as lang
+from fastapi import FastAPI, HTTPException, Request
 
 VERSION = "0.1.0"
 WEB_DIR = Path(__file__).resolve().parent / "web"
@@ -132,6 +133,17 @@ async def not_found(request: Request, _exc) -> JSONResponse | FileResponse:
         return FileResponse(index)
     return JSONResponse({"error": {"code": "not_found"}}, status_code=404)
 
+@app.get("/audio/{filename}")
+async def serve_audio(filename: str, request: Request):
+    if Path(filename).name != filename or not filename.endswith(".mp3"):
+        raise HTTPException(status_code=404, detail="Audio file not found")
+
+    audio_path = request.app.state.audio_dir / filename
+
+    if not audio_path.is_file():
+        raise HTTPException(status_code=404, detail="Audio file not found")
+
+    return FileResponse(audio_path, media_type="audio/mpeg")
 
 app.mount("/", StaticFiles(directory=str(WEB_DIR), html=True), name="web")
 
