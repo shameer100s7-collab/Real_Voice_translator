@@ -1,5 +1,4 @@
 # Existing Streamlit app (kept until the new frontend reaches parity)
-streamlit
 gTTS
 
 # Core
