@@ -4,8 +4,7 @@ Two people, two languages, one phone. Hold to speak, release; the app
 transcribes what you said, translates it, and speaks the translation in the
 other person's language. They reply into the same screen.
 
-Android only, as a PWA. The old Streamlit demo (`app.py`) still runs and is
-kept until the new frontend reaches parity.
+Android only, as a PWA. 
 
 ## Run it
 
